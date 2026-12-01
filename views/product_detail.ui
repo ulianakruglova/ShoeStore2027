@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProductDetail</class>
+ <widget class="QDialog" name="ProductDetail">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>800</width><height>500</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Обувной магазин — Карточка товара</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: #FFFFFF; font-family: 'Calibri';</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="leftMargin"><number>20</number></property>
+   <property name="topMargin"><number>20</number></property>
+   <property name="rightMargin"><number>20</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+
+   <!-- Верхняя часть: Фото + Информация -->
+   <item>
+    <layout class="QHBoxLayout" name="topLayout">
+     <item>
+      <widget class="QLabel" name="imageLabel">
+       <property name="minimumSize"><size><width>300</width><height>300</height></size></property>
+       <property name="maximumSize"><size><width>300</width><height>300</height></size></property>
+       <property name="styleSheet"><string notr="true">border: 2px solid #000000; background-color: white;</string></property>
+       <property name="scaledContents"><bool>true</bool></property>
+       <property name="alignment"><set>Qt::AlignCenter</set></property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="infoLayout">
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="font"><font><family>Calibri</family><pointsize>16</pointsize><weight>75</weight><bold>true</bold></font></property>
+         <property name="text"><string>Производство | Наименование</string></property>
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="categoryLabel">
+         <property name="text"><string>Категория: ...</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="compositionLabel">
+         <property name="text"><string>Состав: ...</string></property>
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="descriptionLabel">
+         <property name="text"><string>Описание: ...</string></property>
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="priceLabel">
+         <property name="font"><font><family>Calibri</family><pointsize>20</pointsize><weight>75</weight><bold>true</bold></font></property>
+         <property name="styleSheet"><string notr="true">color: #70B2AF;</string></property>
+         <property name="text"><string>0.00 ₽</string></property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+
+   <!-- Нижняя часть: Выбор размера, кол-ва и кнопки -->
+   <item>
+    <layout class="QHBoxLayout" name="actionLayout">
+     <item>
+      <widget class="QLabel" name="labelSize"><property name="text"><string>Размер:</string></property></widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="sizeComboBox">
+       <property name="minimumSize"><size><width>100</width><height>30</height></size></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelQty"><property name="text"><string>Количество:</string></property></widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="quantitySpinBox">
+       <property name="minimumSize"><size><width>100</width><height>30</height></size></property>
+       <property name="minimum"><number>1</number></property>
+       <property name="maximum"><number>99</number></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="addToCartButton">
+       <property name="minimumSize"><size><width>150</width><height>40</height></size></property>
+       <property name="styleSheet"><string notr="true">background-color: #70B2AF; color: white; border-radius: 5px; font-weight: bold;</string></property>
+       <property name="text"><string>Добавить в заказ</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

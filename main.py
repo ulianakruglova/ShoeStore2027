@@ -1,16 +1,19 @@
-# This is a sample Python script.
+import sys
+from PyQt5.QtWidgets import QApplication
+from database.db_manager import DatabaseManager
+from views.catalog_window import CatalogWindow
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
-
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
 if __name__ == '__main__':
-    print_hi('PyCharm')
+    app = QApplication(sys.argv)
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    # Подключение к БД
+    db = DatabaseManager()
+    if not db.connect():
+        print("Ошибка подключения к БД")
+        sys.exit(1)
+
+ # Запуск каталога сразу
+    window = CatalogWindow(db, user_info=None)
+    window.show()
+
+    sys.exit(app.exec_())
