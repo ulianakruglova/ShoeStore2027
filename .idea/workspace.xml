@@ -5,49 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ab4f687e-9452-45d2-8263-b03e4b16f9a8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KB_164811.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KB_164816.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KB_185501.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KS_195213.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KS_195217.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KS_195222.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KSd_185508.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KSd_195207.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_KSho_185512.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MB_174349.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MB_191200.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MB_191205.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MS_185531.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MS_185532.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MS_185533.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MSho_190514.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MSho_190518.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_MSho_191612.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WB_170859.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WB_170905.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WB_170906.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WS_174110.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WS_185528.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WS_185535.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WS_185538.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WSd_174332.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WSd_185156.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WSd_185551.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WSho_174409.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WSho_185202.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/Images/IMG_WSho_185545.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/icon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/resources/picture.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/views/cart_window.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/views/catalog_window.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/views/login_window.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/views/product_detail.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shoe_store_demo2027.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/views/order_detail.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/views/order_detail.ui" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/views/orders_window.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/views/orders_window.ui" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/database/db_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/database/db_manager.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/catalog_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/views/catalog_window.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,11 +60,14 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/Lia/PycharmProjects/ShoeStore2027/resources"
+    "last_opened_file_path": "C:/Users/Lia/PycharmProjects/ShoeStore2027",
+    "settings.editor.selected.configurable": "preferences.externalTools"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Lia\PycharmProjects\ShoeStore2027" />
+      <recent name="C:\Users\Lia\PycharmProjects\ShoeStore2027\views" />
       <recent name="C:\Users\Lia\PycharmProjects\ShoeStore2027\resources" />
       <recent name="C:\Users\Lia\PycharmProjects\ShoeStore2027\resources\images" />
     </key>

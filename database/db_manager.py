@@ -140,6 +140,7 @@ class DatabaseManager:
         """
         self.cursor.execute(query, (user_id,))
         return self.cursor.fetchall()
+
     def delete_order_item(self, order_item_id):
         """Удаление позиции из заказа (корзины) по её ID"""
         try:
@@ -149,4 +150,49 @@ class DatabaseManager:
         except Exception as e:
             self.connection.rollback()
             print(f"ОШИБКА ПРИ УДАЛЕНИИ ИЗ КОРЗИНЫ: {e}")
+            raise e
+
+    # --- МЕТОДЫ ДЛЯ МОДУЛЯ 4 (МЕНЕДЖЕР/АДМИН) ---
+
+    def get_all_orders(self):
+        """Получение всех оформленных заказов."""
+        query = """
+            SELECT 
+                o.order_id, 
+                o.order_date, 
+                u.last_name || ' ' || u.first_name || ' ' || COALESCE(u.middle_name, '') as client_name
+            FROM orders o
+            JOIN users u ON o.user_id = u.user_id
+            WHERE o.order_date IS NOT NULL
+            ORDER BY o.order_id DESC
+        """
+        self.cursor.execute(query)
+        return self.cursor.fetchall()
+
+    def get_order_details(self, order_id):
+        """Получение состава заказа."""
+        query = """
+            SELECT 
+                p.product_name,
+                p.manufacturer,
+                si.size,
+                oi.quantity,
+                p.price,
+                (p.price * oi.quantity) as sum
+            FROM order_items oi
+            JOIN stock_items si ON oi.stock_item_id = si.stock_item_id
+            JOIN products p ON si.product_id = p.product_id
+            WHERE oi.order_id = %s
+        """
+        self.cursor.execute(query, (order_id,))
+        return self.cursor.fetchall()
+
+    def delete_full_order(self, order_id):
+        """Удаление всего заказа и его позиций (для Админа)."""
+        try:
+            self.cursor.execute("DELETE FROM order_items WHERE order_id = %s", (order_id,))
+            self.cursor.execute("DELETE FROM orders WHERE order_id = %s", (order_id,))
+            self.connection.commit()
+        except Exception as e:
+            self.connection.rollback()
             raise e

@@ -32,17 +32,24 @@ class CatalogWindow(QDialog):
         if hasattr(self, 'headerLayout'):
             self.headerLayout.setStretch(1, 1)
 
-        self.loginButton.clicked.connect(self.open_login)
-
+        # Настройка шапки в зависимости от роли
         if self.user_info is None:
             self.userLabel.setVisible(False)
             self.loginButton.setText("Войти")
+            self.loginButton.clicked.connect(self.open_login)  # Гость -> Авторизация
             if hasattr(self, 'filterWidget'):
                 self.filterWidget.setVisible(False)
         else:
             self.userLabel.setText(f"{self.user_info[1]} ({self.user_info[2]})")
             self.userLabel.setVisible(True)
-            self.loginButton.setText("Корзина")
+
+            # Если менеджер или админ - кнопка "Заказы", иначе "Корзина"
+            if self.user_info[2] in ["Менеджер", "Администратор"]:
+                self.loginButton.setText("Заказы")
+                self.loginButton.clicked.connect(self.open_orders)
+            else:
+                self.loginButton.setText("Корзина")
+                self.loginButton.clicked.connect(self.open_cart)
 
             if hasattr(self, 'filterWidget'):
                 self.filterWidget.setVisible(True)
@@ -88,18 +95,27 @@ class CatalogWindow(QDialog):
             print(f"Ошибка загрузки категорий: {e}")
 
     def open_login(self):
-        if self.user_info is None:
-            from views.login_window import LoginWindow
-            login_win = LoginWindow(self.db)
-            if login_win.exec_() == LoginWindow.Accepted:
-                self.new_window = CatalogWindow(self.db, user_info=login_win.user_info)
-                self.new_window.show()
-                self.close()
-        else:
-            from views.cart_window import CartWindow
-            cart_win = CartWindow(self.db, self.user_info)
-            cart_win.exec_()
-            self.load_products()
+        """Переход в авторизацию"""
+        from views.login_window import LoginWindow
+        login_win = LoginWindow(self.db)
+        if login_win.exec_() == LoginWindow.Accepted:
+            self.new_window = CatalogWindow(self.db, user_info=login_win.user_info)
+            self.new_window.show()
+            self.close()
+
+    def open_cart(self):
+        """Переход в корзину (для клиента)"""
+        from views.cart_window import CartWindow
+        cart_win = CartWindow(self.db, self.user_info)
+        cart_win.exec_()
+        self.load_products()  # Обновляем остатки после заказа
+
+    def open_orders(self):
+        """Переход в список заказов (для менеджера/админа)"""
+        from views.orders_window import OrdersWindow
+        orders_win = OrdersWindow(self.db, self.user_info)
+        orders_win.exec_()
+        self.load_products()  # Обновляем остатки после редактирования заказов
 
     def check_has_orders_prev_month(self, product_id):
         first_day = CALC_DATE.replace(day=1)
@@ -168,7 +184,6 @@ class CatalogWindow(QDialog):
 
         card = QFrame()
         card.setCursor(Qt.PointingHandCursor)
-        # Передаем final_price в карточку
         card.mousePressEvent = lambda event, pid=prod_id, fpr=final_price: self.open_product_detail(pid, fpr)
 
         card.setMinimumHeight(110)
