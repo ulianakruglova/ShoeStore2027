@@ -16,9 +16,9 @@ pip install -r requirements.txt
 
 Настройте БД:
 
-Создайте базу данных shoe_store_2027 в PostgreSQL.
+Создайте базу данных shoe_store_demo2027 в PostgreSQL.
 
-Восстановите данные из скрипта shoe_store_2027.sql.
+Восстановите данные из скрипта shoe_store_demo2027.sql.
 
 Проверьте данные подключения в config.py.
 
