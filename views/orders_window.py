@@ -17,7 +17,7 @@ class OrdersWindow(QDialog):
 
         self.db = db_manager
         self.user_info = user_info
-        self.role = user_info[2]  # 'Менеджер' или 'Администратор'
+        self.role = user_info[2]
 
         self.setWindowTitle("Обувной магазин — Заказы")
         icon_path = os.path.join(RES_PATH, "icon.ico")
@@ -33,7 +33,7 @@ class OrdersWindow(QDialog):
         # Удалять заказы может только Администратор (по ТЗ)
         self.deleteButton.setVisible(self.role == "Администратор")
 
-        self.load_orders()  # Загружаем заказы в самом конце
+        self.load_orders()
 
     def setup_table(self):
         self.ordersTable.setColumnCount(4)
@@ -45,21 +45,19 @@ class OrdersWindow(QDialog):
         """Загрузка всех заказов из БД"""
         self.ordersTable.setRowCount(0)
         try:
-            orders = self.db.get_all_orders()  # Метод из db_manager
+            orders = self.db.get_all_orders()
         except Exception as e:
             QMessageBox.critical(self, "Ошибка БД", f"Не удалось загрузить заказы:\n{e}")
             return
 
         for row, order in enumerate(orders):
-            # order: (order_id, order_date, client_name)
             oid, date, client = order
 
-            # Считаем сумму
             try:
                 details = self.db.get_order_details(oid)
-                total = sum(float(d[5]) for d in details)
+                total = sum(float(d[6]) for d in details)  # Сумма теперь на 6-м индексе
             except Exception:
-                total = 0.0  # Если не удалось посчитать, ставим 0
+                total = 0.0
 
             self.ordersTable.insertRow(row)
             self.ordersTable.setItem(row, 0, QTableWidgetItem(str(oid)))
@@ -100,11 +98,8 @@ class OrdersWindow(QDialog):
                                      QMessageBox.Yes | QMessageBox.No)
         if reply == QMessageBox.Yes:
             try:
-                self.db.cursor.execute("DELETE FROM order_items WHERE order_id = %s", (oid,))
-                self.db.cursor.execute("DELETE FROM orders WHERE order_id = %s", (oid,))
-                self.db.connection.commit()
+                self.db.delete_full_order(oid)
                 QMessageBox.information(self, "Успех", "Заказ удален.")
                 self.load_orders()
             except Exception as e:
-                self.db.connection.rollback()
                 QMessageBox.critical(self, "Ошибка", f"Не удалось удалить заказ:\n{e}")

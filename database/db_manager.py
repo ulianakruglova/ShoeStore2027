@@ -142,14 +142,14 @@ class DatabaseManager:
         return self.cursor.fetchall()
 
     def delete_order_item(self, order_item_id):
-        """Удаление позиции из заказа (корзины) по её ID"""
+        """Удаление позиции из заказа (корзины или оформленного заказа)"""
         try:
             query = "DELETE FROM order_items WHERE order_item_id = %s"
             self.cursor.execute(query, (order_item_id,))
             self.connection.commit()
         except Exception as e:
             self.connection.rollback()
-            print(f"ОШИБКА ПРИ УДАЛЕНИИ ИЗ КОРЗИНЫ: {e}")
+            print(f"ОШИБКА ПРИ УДАЛЕНИИ ПОЗИЦИИ: {e}")
             raise e
 
     # --- МЕТОДЫ ДЛЯ МОДУЛЯ 4 (МЕНЕДЖЕР/АДМИН) ---
@@ -170,9 +170,10 @@ class DatabaseManager:
         return self.cursor.fetchall()
 
     def get_order_details(self, order_id):
-        """Получение состава заказа."""
+        """Получение состава заказа с ID позиций."""
         query = """
             SELECT 
+                oi.order_item_id,
                 p.product_name,
                 p.manufacturer,
                 si.size,
