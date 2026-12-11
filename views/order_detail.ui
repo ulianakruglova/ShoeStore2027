@@ -12,17 +12,46 @@
    <string notr="true">background-color: #FFFFFF; font-family: 'Calibri';</string>
   </property>
   <layout class="QVBoxLayout" name="mainLayout">
+
+   <!-- Шапка с датой -->
    <item>
-    <widget class="QLabel" name="infoLabel">
-     <property name="font"><font><family>Calibri</family><pointsize>14</pointsize><weight>75</weight><bold>true</bold></font></property>
-     <property name="text"><string>Заказ №...</string></property>
-    </widget>
+    <layout class="QHBoxLayout" name="headerLayout">
+     <item>
+      <widget class="QLabel" name="infoLabel">
+       <property name="font"><font><family>Calibri</family><pointsize>14</pointsize><weight>75</weight><bold>true</bold></font></property>
+       <property name="text"><string>Заказ №...</string></property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_2"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_date">
+       <property name="text"><string>Дата заказа:</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QDateEdit" name="dateEdit">
+       <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+       <property name="calendarPopup"><bool>true</bool></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="saveDateButton">
+       <property name="text"><string>Сохранить дату</string></property>
+      </widget>
+     </item>
+    </layout>
    </item>
+
+   <!-- Таблица -->
    <item>
     <widget class="QTableWidget" name="itemsTable">
      <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
     </widget>
    </item>
+
+   <!-- Низ -->
    <item>
     <layout class="QHBoxLayout" name="bottomLayout">
      <item>
@@ -32,9 +61,14 @@
       </widget>
      </item>
      <item>
-      <spacer name="horizontalSpacer">
-       <property name="orientation"><enum>Qt::Horizontal</enum></property>
-      </spacer>
+      <spacer name="horizontalSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="addItemButton">
+       <property name="minimumSize"><size><width>150</width><height>35</height></size></property>
+       <property name="styleSheet"><string notr="true">background-color: #70B2AF; color: white; border-radius: 5px;</string></property>
+       <property name="text"><string>+ Добавить позицию</string></property>
+      </widget>
      </item>
      <item>
       <widget class="QPushButton" name="deleteItemButton">

@@ -5,7 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ab4f687e-9452-45d2-8263-b03e4b16f9a8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/views/quick_add_dialog.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/database/db_manager.py" beforeDir="false" afterPath="$PROJECT_DIR$/database/db_manager.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/cart_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/views/cart_window.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/catalog_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/views/catalog_window.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/order_detail.py" beforeDir="false" afterPath="$PROJECT_DIR$/views/order_detail.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/order_detail.ui" beforeDir="false" afterPath="$PROJECT_DIR$/views/order_detail.ui" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/orders_window.py" beforeDir="false" afterPath="$PROJECT_DIR$/views/orders_window.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/product_detail.py" beforeDir="false" afterPath="$PROJECT_DIR$/views/product_detail.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,8 +54,10 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.cart_window.executor": "Run",
     "Python.catalog_window.executor": "Run",
     "Python.db_manager.executor": "Run",
+    "Python.login_window.executor": "Run",
     "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",

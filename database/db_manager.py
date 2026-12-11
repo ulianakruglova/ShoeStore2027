@@ -12,8 +12,12 @@ class DatabaseManager:
         self.cursor = None
 
     def connect(self):
+        """Подключение к БД с включенным автокоммитом."""
         try:
             self.connection = psycopg2.connect(**DB_CONFIG)
+            # Автокоммит гарантирует, что данные (например, корзина) сохранятся
+            # даже если приложение аварийно завершится.
+            self.connection.autocommit = True
             self.cursor = self.connection.cursor()
             return True
         except Exception as error:
@@ -26,7 +30,7 @@ class DatabaseManager:
         if self.connection:
             self.connection.close()
 
-    # АВТОРИЗАЦИЯ по логину
+    # --- АВТОРИЗАЦИЯ ---
     def authenticate_user(self, login):
         query = """
             SELECT u.user_id, u.last_name, u.first_name, u.middle_name, r.role_name
@@ -44,7 +48,7 @@ class DatabaseManager:
             return (user_id, full_name, role)
         return None
 
-    # ТОВАРЫ
+    # --- ТОВАРЫ ---
     def get_all_products(self):
         query = """
             SELECT 
@@ -73,8 +77,9 @@ class DatabaseManager:
         self.cursor.execute(query, (product_id,))
         return self.cursor.fetchall()
 
-    # КОРЗИНА И ЗАКАЗЫ
+    # --- КОРЗИНА И ЗАКАЗЫ ---
     def get_or_create_cart(self, user_id):
+        """Получение ID корзины (заказа без даты) или её создание."""
         query = "SELECT order_id FROM orders WHERE user_id = %s AND order_date IS NULL"
         self.cursor.execute(query, (user_id,))
         result = self.cursor.fetchone()
@@ -82,53 +87,45 @@ class DatabaseManager:
         if result:
             return result[0]
 
+        # Создаем новую корзину (заказ с датой NULL)
         insert_query = "INSERT INTO orders (user_id, order_date) VALUES (%s, NULL) RETURNING order_id"
         self.cursor.execute(insert_query, (user_id,))
-        self.connection.commit()
         return self.cursor.fetchone()[0]
 
     def add_to_cart(self, user_id, stock_item_id, quantity):
-        """Добавление товара в корзину с защитой от ошибок."""
-        try:
-            order_id = self.get_or_create_cart(user_id)
+        """Добавление товара в корзину."""
+        order_id = self.get_or_create_cart(user_id)
 
-            check_query = "SELECT order_item_id, quantity FROM order_items WHERE order_id = %s AND stock_item_id = %s"
-            self.cursor.execute(check_query, (order_id, stock_item_id))
-            result = self.cursor.fetchone()
+        check_query = "SELECT order_item_id, quantity FROM order_items WHERE order_id = %s AND stock_item_id = %s"
+        self.cursor.execute(check_query, (order_id, stock_item_id))
+        result = self.cursor.fetchone()
 
-            if result:
-                new_qty = result[1] + quantity
-                update_query = "UPDATE order_items SET quantity = %s WHERE order_item_id = %s"
-                self.cursor.execute(update_query, (new_qty, result[0]))
-            else:
-                insert_query = "INSERT INTO order_items (order_id, stock_item_id, quantity) VALUES (%s, %s, %s)"
-                self.cursor.execute(insert_query, (order_id, stock_item_id, quantity))
+        if result:
+            # Обновляем количество, если товар уже есть
+            new_qty = result[1] + quantity
+            update_query = "UPDATE order_items SET quantity = %s WHERE order_item_id = %s"
+            self.cursor.execute(update_query, (new_qty, result[0]))
+        else:
+            # Вставляем новую строку
+            insert_query = "INSERT INTO order_items (order_id, stock_item_id, quantity) VALUES (%s, %s, %s)"
+            self.cursor.execute(insert_query, (order_id, stock_item_id, quantity))
 
-            self.connection.commit()
-            return order_id
-        except Exception as e:
-            self.connection.rollback()
-            print(f"ОШИБКА ПРИ ДОБАВЛЕНИИ В КОРЗИНУ: {e}")
-            raise e
+        return order_id
 
     def checkout_cart(self, user_id):
-        try:
-            query = """
-                UPDATE orders 
-                SET order_date = CURRENT_DATE 
-                WHERE user_id = %s AND order_date IS NULL
-                RETURNING order_id
-            """
-            self.cursor.execute(query, (user_id,))
-            result = self.cursor.fetchone()
-            self.connection.commit()
-            return result[0] if result else None
-        except Exception as e:
-            self.connection.rollback()
-            print(f"ОШИБКА ПРИ ОФОРМЛЕНИИ: {e}")
-            raise e
+        """Оформление заказа (проставление текущей даты)."""
+        query = """
+            UPDATE orders 
+            SET order_date = CURRENT_DATE 
+            WHERE user_id = %s AND order_date IS NULL
+            RETURNING order_id
+        """
+        self.cursor.execute(query, (user_id,))
+        result = self.cursor.fetchone()
+        return result[0] if result else None
 
     def get_cart_items(self, user_id):
+        """Получение товаров в корзине (заказе без даты)."""
         query = """
             SELECT 
                 oi.order_item_id, oi.quantity, si.size, p.product_name, p.price, p.image_path
@@ -142,20 +139,13 @@ class DatabaseManager:
         return self.cursor.fetchall()
 
     def delete_order_item(self, order_item_id):
-        """Удаление позиции из заказа (корзины или оформленного заказа)"""
-        try:
-            query = "DELETE FROM order_items WHERE order_item_id = %s"
-            self.cursor.execute(query, (order_item_id,))
-            self.connection.commit()
-        except Exception as e:
-            self.connection.rollback()
-            print(f"ОШИБКА ПРИ УДАЛЕНИИ ПОЗИЦИИ: {e}")
-            raise e
+        """Удаление позиции из заказа (корзины или оформленного заказа)."""
+        query = "DELETE FROM order_items WHERE order_item_id = %s"
+        self.cursor.execute(query, (order_item_id,))
 
     # --- МЕТОДЫ ДЛЯ МОДУЛЯ 4 (МЕНЕДЖЕР/АДМИН) ---
-
     def get_all_orders(self):
-        """Получение всех оформленных заказов."""
+        """Получение всех оформленных заказов (с датой)."""
         query = """
             SELECT 
                 o.order_id, 
@@ -190,10 +180,30 @@ class DatabaseManager:
 
     def delete_full_order(self, order_id):
         """Удаление всего заказа и его позиций (для Админа)."""
-        try:
-            self.cursor.execute("DELETE FROM order_items WHERE order_id = %s", (order_id,))
-            self.cursor.execute("DELETE FROM orders WHERE order_id = %s", (order_id,))
-            self.connection.commit()
-        except Exception as e:
-            self.connection.rollback()
-            raise e
+        self.cursor.execute("DELETE FROM order_items WHERE order_id = %s", (order_id,))
+        self.cursor.execute("DELETE FROM orders WHERE order_id = %s", (order_id,))
+
+    def update_order_date(self, order_id, new_date):
+        """Обновление даты заказа (для Админа)."""
+        query = "UPDATE orders SET order_date = %s WHERE order_id = %s"
+        self.cursor.execute(query, (new_date, order_id))
+
+    def add_item_to_order(self, order_id, stock_item_id, quantity):
+        """Добавление позиции в существующий заказ (для Админа)."""
+        check_query = "SELECT order_item_id, quantity FROM order_items WHERE order_id = %s AND stock_item_id = %s"
+        self.cursor.execute(check_query, (order_id, stock_item_id))
+        result = self.cursor.fetchone()
+
+        if result:
+            new_qty = result[1] + quantity
+            update_query = "UPDATE order_items SET quantity = %s WHERE order_item_id = %s"
+            self.cursor.execute(update_query, (new_qty, result[0]))
+        else:
+            insert_query = "INSERT INTO order_items (order_id, stock_item_id, quantity) VALUES (%s, %s, %s)"
+            self.cursor.execute(insert_query, (order_id, stock_item_id, quantity))
+
+    def get_order_date(self, order_id):
+        """Получение даты заказа."""
+        self.cursor.execute("SELECT order_date FROM orders WHERE order_id = %s", (order_id,))
+        result = self.cursor.fetchone()
+        return result[0] if result else None
